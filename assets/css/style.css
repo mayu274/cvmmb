@@ -1,0 +1,5 @@
+body { background-color: #f8f9fa; font-family: Arial, sans-serif; }
+.sidebar { height: 100vh; overflow-y: auto; }
+.card { box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075); }
+.table { font-size: 0.875rem; }
+@media (max-width: 768px) { .sidebar { display: none; } }
