@@ -12,10 +12,20 @@ if (!isset($_SESSION['user_id']) && $page != 'login') {
 }
 
 // Role check function
+/**
+ * Memeriksa apakah role pengguna saat ini sesuai dengan role yang dibutuhkan.
+ * PERBAIKAN: Mengganti logika dari <= menjadi == untuk pemeriksaan yang ketat.
+ * Logika <= sebelumnya menyebabkan role 'ekspedisi' (2) bisa mengakses
+ * halaman 'owner' (3), yang mungkin tidak diinginkan.
+ *
+ * @param string $requiredRole Role yang dibutuhkan (admin, ekspedisi, owner)
+ * @return bool True jika role sesuai, false jika tidak.
+ */
 function checkRole($requiredRole) {
     if (!isset($_SESSION['role'])) return false;
-    $roles = ['admin' => 1, 'ekspedisi' => 2, 'owner' => 3];
-    return $roles[$_SESSION['role']] <= $roles[$requiredRole];
+    
+    // Gunakan pemeriksaan kesetaraan (==) yang ketat
+    return $_SESSION['role'] == $requiredRole;
 }
 
 // Load controller based on page

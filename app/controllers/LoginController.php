@@ -24,13 +24,15 @@ class LoginController {
                 header('Location: ?page=dashboard');
                 exit;
             } else {
-                $error = "Invalid credentials";
+                $error = "Username atau password salah";
             }
         }
 
-        include 'app/views/templates/header.php';
+        // PERBAIKAN: Gunakan header/footer khusus untuk login
+        // agar tidak menampilkan sidebar navigasi utama.
+        include 'app/views/templates/header_login.php';
         include 'app/views/user/login.php';
-        include 'app/views/templates/footer.php';
+        include 'app/views/templates/footer_login.php';
     }
 }
 ?>

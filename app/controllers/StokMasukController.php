@@ -15,7 +15,15 @@ class StokMasukController {
 
         $tanggal = $_GET['tanggal'] ?? date('Y-m-d');
 
-        $stmt = $this->pdo->prepare("SELECT * FROM stok_masuk WHERE DATE(tanggal) = ? ORDER BY tanggal DESC");
+        // PERBAIKAN: Menambahkan JOIN ke tabel products untuk mendapatkan nama produk
+        $stmt = $this->pdo->prepare("
+            SELECT sm.*, p.nama as nama_produk, u.username as nama_user
+            FROM stok_masuk sm
+            JOIN products p ON sm.product_id = p.id
+            JOIN users u ON sm.user_id = u.id
+            WHERE DATE(sm.tanggal) = ? 
+            ORDER BY sm.tanggal DESC
+        ");
         $stmt->execute([$tanggal]);
         $stokMasuk = $stmt->fetchAll();
 
@@ -36,7 +44,7 @@ class StokMasukController {
         }
 
         // Get products for dropdown
-        $stmt = $this->pdo->query("SELECT id, nama FROM products");
+        $stmt = $this->pdo->query("SELECT id, nama FROM products ORDER BY nama ASC");
         $products = $stmt->fetchAll();
 
         include 'app/views/templates/header.php';

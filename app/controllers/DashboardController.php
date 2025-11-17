@@ -8,14 +8,25 @@ class DashboardController {
     }
 
     public function handleRequest() {
-        // Ringkasan
-        $stmt = $this->pdo->prepare("SELECT SUM(nominal) as total FROM pemasukan WHERE MONTH(tanggal) = MONTH(CURDATE())");
+        // Ringkasan Keuangan Bulanan
+        $stmt = $this->pdo->prepare("SELECT SUM(nominal) as total FROM pemasukan WHERE MONTH(tanggal) = MONTH(CURDATE()) AND YEAR(tanggal) = YEAR(CURDATE())");
         $stmt->execute(); $pemasukan = $stmt->fetch()['total'] ?? 0;
 
-        $stmt = $this->pdo->prepare("SELECT SUM(nominal) as total FROM pengeluaran WHERE MONTH(tanggal) = MONTH(CURDATE())");
+        $stmt = $this->pdo->prepare("SELECT SUM(nominal) as total FROM pengeluaran WHERE MONTH(tanggal) = MONTH(CURDATE()) AND YEAR(tanggal) = YEAR(CURDATE())");
         $stmt->execute(); $pengeluaran = $stmt->fetch()['total'] ?? 0;
 
         $laba = $pemasukan - $pengeluaran;
+
+        // PERUBAHAN: Menambahkan data Stok Harian
+        $stmt = $this->pdo->prepare("SELECT SUM(jumlah) as total FROM stok_masuk WHERE DATE(tanggal) = CURDATE()");
+        $stmt->execute();
+        $stokMasukHariIni = $stmt->fetch()['total'] ?? 0;
+
+        $stmt = $this->pdo->prepare("SELECT SUM(jumlah) as total FROM stok_keluar WHERE DATE(tanggal) = CURDATE()");
+        $stmt->execute();
+        $stokKeluarHariIni = $stmt->fetch()['total'] ?? 0;
+        // --- Akhir Perubahan ---
+
 
         // Stok menipis
         $stmt = $this->pdo->prepare("SELECT * FROM products WHERE stok < 10 ORDER BY stok ASC LIMIT 5");
