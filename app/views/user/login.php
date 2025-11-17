@@ -1,13 +1,30 @@
-<div class="row justify-content-center mt-5">
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                <h3>Login</h3>
-                <?php if (isset($error)): ?><div class="alert alert-danger"><?php echo $error; ?></div><?php endif; ?>
+<!-- PERBARUI: Struktur HTML dirombak total untuk UI/UX baru -->
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        
+        <div class="text-center mb-4">
+            <h2 class="fw-bold" style="color: #0d6efd;">CV MMB</h2>
+            <p class="text-muted">Sistem Manajemen Inventaris & Penjualan</p>
+        </div>
+
+        <div class="card shadow-lg login-card">
+            <div class="card-body p-5">
+                <h3 class="text-center mb-4">Login</h3>
+                <?php if (isset($error)): ?>
+                    <div class="alert alert-danger"><?php echo e($error); ?></div>
+                <?php endif; ?>
+                
                 <form method="post">
-                    <div class="mb-3"><input type="text" name="username" class="form-control" placeholder="Username" required></div>
-                    <div class="mb-3"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
-                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <!-- Menggunakan Form Floating untuk tampilan modern -->
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" id="username" class="form-control" placeholder="Username" required autofocus>
+                        <label for="username">Username</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" name="password" id="password" class="form-control" placeholder="Password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold py-2 mt-3">Login</button>
                 </form>
             </div>
         </div>
